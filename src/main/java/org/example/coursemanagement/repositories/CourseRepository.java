@@ -31,4 +31,40 @@ public class CourseRepository {
         return courses;
     }
 
+    public Course findById(int id) {
+        return courses.stream()
+                .filter(i -> i.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public Course create(Course course) {
+        courses.add(course);
+        return course;
+    }
+
+    public Course update(int id, Course course) {
+
+        Course old = findById(id);
+
+        if (old == null)
+            return null;
+
+        old.setStatus(course.getStatus());
+        old.setTitle(course.getTitle());
+        old.setInstructorId(course.getInstructorId());
+
+        return old;
+    }
+
+    public Course deleteById(int id) {
+
+        Course old = findById(id);
+
+        if (old != null)
+            courses.remove(old);
+
+        return old;
+    }
+
 }

@@ -20,5 +20,21 @@ public class CourseService {
     public List<Course> findAll() {
         return repository.findAll();
     }
+    public Course getCourseById(int id) {
+        return repository.findById(id);
+    }
+
+    public Course createCourse(Course instructor) {
+        return repository.create(instructor);
+    }
+
+    public Course updateCourse(int id, Course instructor) {
+        return repository.update(id, instructor);
+    }
+
+    public Course deleteCourseById(int id) {
+        return repository.deleteById(id);
+    }
+
 
 }

@@ -20,5 +20,20 @@ public class InstructorService {
     public List<Instructor> findAll() {
         return repository.findAll();
     }
+    public Instructor getInstructorById(int id) {
+        return repository.findById(id);
+    }
+
+    public Instructor createInstructor(Instructor instructor) {
+        return repository.create(instructor);
+    }
+
+    public Instructor updateInstructor(int id, Instructor instructor) {
+        return repository.update(id, instructor);
+    }
+
+    public Instructor deleteInstructorById(int id) {
+        return repository.deleteById(id);
+    }
 
 }

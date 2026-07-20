@@ -20,5 +20,21 @@ public class EnrollmentService {
     public List<Enrollment> findAll() {
         return repository.findAll();
     }
+    public Enrollment getEnrollmentById(int id) {
+        return repository.findById(id);
+    }
+
+    public Enrollment createEnrollment(Enrollment instructor) {
+        return repository.create(instructor);
+    }
+
+    public Enrollment updateEnrollment(int id, Enrollment instructor) {
+        return repository.update(id, instructor);
+    }
+
+    public Enrollment deleteEnrollmentById(int id) {
+        return repository.deleteById(id);
+    }
+
 
 }
